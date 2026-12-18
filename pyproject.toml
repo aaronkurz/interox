@@ -38,6 +38,19 @@ dev = [
     "pandas-stubs>=3.0.0.260204",
     "pdoc>=16.0.0",
 ]
+# The marimo example notebooks in examples/ and their helpers. pandas and
+# eclear come in as interox dependencies; the notebooks import them directly.
+examples = [
+    "marimo>=0.23.16",
+    "pm4py>=2.7.22.2,<2.8",
+    "rustxes>=0.2.11,<0.3",
+    "plotly>=6.7.0,<7",
+]
+
+[tool.uv]
+# Installed by default so code-check.sh and CI lint and typecheck the
+# example helpers without extra flags.
+default-groups = ["dev", "examples"]
 
 [build-system]
 requires = ["hatchling"]

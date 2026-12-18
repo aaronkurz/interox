@@ -6,7 +6,7 @@ The widgets in `interox/` use **React 18 + TypeScript** bundled with
 ## Quick Start
 
 ```bash
-uv sync                # Python deps + dev group, interox installed editable
+uv sync                # Python deps + dev and examples groups, interox installed editable
 cd js
 npm ci                 # install React, esbuild, TypeScript tooling
 npm run build          # bundle widgets → ../interox/static/*.js
@@ -18,13 +18,16 @@ the extended fork of rulelearn, imported as `rulelearn_ri`. You only need an
 editable checkout of [its repo](https://github.com/aaronkurz/rulelearn-ripper-interactive)
 if you are changing the fork itself.
 
-To try a change in a real notebook, point a notebook project at this checkout
-instead of PyPI, e.g. from
-[interox-notebook-sepsis](https://github.com/aaronkurz/interox-notebook-sepsis):
+To try a change in a real notebook, run the example notebooks in
+[examples/](examples/) — they use this checkout directly, interox being
+installed editable in the same environment:
 
 ```bash
-uv add --editable ../interox     # revert with: uv add interox
+cd examples
+uv run marimo edit rule_induction_sepsis_marimo_iox.py
 ```
+
+See `examples/README.md` for the event logs they need.
 
 ## Architecture
 
@@ -130,6 +133,7 @@ does not belong in a component — `rule_builder/engine.ts`,
 interox/                             # repo root
 ├── pyproject.toml · uv.lock         # package metadata, uv-managed deps
 ├── code-check.sh                    # pylint + mypy + pytest
+├── examples/                        # marimo example notebooks + their helpers
 ├── tests/
 ├── js/                              # widget sources (not in the wheel)
 │   ├── src/
@@ -152,7 +156,8 @@ interox/                             # repo root
 ```
 
 The notebook-facing helpers (`case_explorer.py`, `case_timeline.py`) are not
-part of this package; they live with the notebooks that use them.
+part of this package; they live in `examples/`, next to the notebooks that use
+them, and stay linted and typechecked by `code-check.sh` and CI.
 
 ## Where the Enrichment Widget Sits
 
@@ -237,10 +242,10 @@ with a newer rule or enable drawing from them.
 Python, from the repo root:
 
 ```bash
-./code-check.sh    # pylint + mypy + pytest, all through uv run
+./code-check.sh    # pylint + mypy + pytest, plus the example helpers, all through uv run
 ```
 
-`.github/workflows/quality.yml` runs the same three checks plus
+`.github/workflows/quality.yml` runs the same checks plus
 `npm run typecheck` on push and PR.
 
 ## HMR / Hot Reload

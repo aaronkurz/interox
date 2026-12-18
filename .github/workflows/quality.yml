@@ -21,6 +21,8 @@ jobs:
       - run: uv run pylint interox
       - run: uv run mypy interox
       - run: uv run pytest
+      - run: uv run pylint --source-roots=examples examples/case_explorer.py examples/case_timeline.py
+      - run: uv run mypy examples/case_explorer.py examples/case_timeline.py
 
   widgets:
     runs-on: ubuntu-latest

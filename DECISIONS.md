@@ -14,6 +14,27 @@ introduced it.
 
 ---
 
+### 2026-12-18 — The example notebooks move into this repo
+
+**Decision.** The marimo notebooks and their helpers (`case_explorer.py`,
+`case_timeline.py`) moved from the separate interox-notebook-sepsis repo into
+`examples/` here, as examples rather than a downstream project. The helpers
+stay outside the package (2026-08-12 stands); their extra dependencies live in
+a uv `examples` group, installed by default so `code-check.sh` and CI keep
+linting and typechecking them.
+
+**Why.** Fewer repos to keep in sync, and the notebooks now run against the
+checkout they ship with, so a widget change and its notebook usage move
+together. The case-drawing feature showed the cost of the split: the notebooks
+were edited against its branch while `main` still lacked the `on_case_open`
+API they called.
+
+**Consequence.** The 2026-10-16 consequence that the notebooks "live in
+separate notebook repos that depend on interox from PyPI" is superseded for
+these examples. Event logs are still not redistributed (`examples/logs/*.xes`
+is gitignored); `examples/README.md` says where to get them. The notebooks
+keep their relative `logs/<file>.xes` paths and are run from `examples/`.
+
 ### 2026-11-16 — A widget hands out cases one id at a time, drawn in Python
 
 **Decision.** The status widget, the ruleset tables and the rule builder can
