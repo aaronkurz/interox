@@ -46,7 +46,8 @@ uv run pdoc interox
 
 Complete walkthroughs on public event logs live in [examples/](examples/) as
 marimo notebooks (sepsis cases, road traffic fines); `examples/README.md`
-explains how to run them against this checkout.
+explains how to run them against this checkout. The examples live only in the
+git repository — they are not included in the PyPI package.
 
 ## Requirements
 

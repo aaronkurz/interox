@@ -179,7 +179,8 @@ def describe_selection(iox, selection: Selection) -> str:
                  else 'unclaimed cases')
     outcome_word = {'positive': 'in the outcome',
                     'negative': 'not in the outcome',
-                    'any': 'any outcome'}[selection['outcome']]
+                    'any': 'any outcome'}.get(selection['outcome'],
+                                             selection['outcome'])
     iox_rule_id = selection['iox_rule_id']
     if iox_rule_id is None:
         return f'{base_word}, {outcome_word}'

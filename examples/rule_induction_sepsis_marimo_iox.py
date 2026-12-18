@@ -143,10 +143,12 @@ def _(ACTIVITY, custom_event_log, set_enrichment_applied):
     from eclear.enrichment import counts_spec, tracking_spec
     from eclear import EnrichmentWidget
 
+    _activities = [str(_a) for _a in custom_event_log[ACTIVITY].dropna().unique()]
+
     enricher = EnrichmentWidget(
         custom_event_log,
         initial_specs=[
-            *[counts_spec(_activity) for _activity in custom_event_log[ACTIVITY].unique()],
+            *[counts_spec(_activity) for _activity in _activities],
             tracking_spec('concept:name', 'append'),
         ],
         on_apply=lambda: set_enrichment_applied(True),

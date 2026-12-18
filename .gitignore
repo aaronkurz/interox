@@ -27,6 +27,7 @@ __marimo__/
 # Event logs for the example notebooks are not redistributed -- see
 # examples/README.md.
 examples/logs/*.xes
+examples/logs/*.xes.gz
 
 # NOTE: interox/static/*.js is committed on purpose -- these are the built
 # bundles the widgets load at import, so `pip install interox` needs no Node.
