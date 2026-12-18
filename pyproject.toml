@@ -1,6 +1,6 @@
 [project]
 name = "interox"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interactive, rule-based outcome explanation for process-mining case logs, as notebook widgets"
 readme = "README.md"
 requires-python = ">=3.13"

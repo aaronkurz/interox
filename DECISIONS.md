@@ -14,6 +14,22 @@ introduced it.
 
 ---
 
+### 2026-12-18 — The version on main tracks main, not the last PyPI release
+
+**Decision.** `pyproject.toml` moved to 0.2.0 now that main carries the
+case-drawing API, instead of waiting for the release procedure to bump it.
+Unpublished numbers remain free to change; only a published number can never
+be reused.
+
+**Why.** One version number describing two different codes — PyPI 0.1.0
+without `on_case_open`, main with it — is the confusion the number exists to
+prevent.
+
+**Consequence.** The release walkthrough's bump step becomes verify-and-tag;
+its hardcoded 0.1.0 literals (wheel name, tag) are rewritten at the next
+release. `uv.lock` is refreshed in the same commit as any bump, since CI
+syncs with `--locked`.
+
 ### 2026-12-18 — The example notebooks move into this repo
 
 **Decision.** The marimo notebooks and their helpers (`case_explorer.py`,
