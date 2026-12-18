@@ -14,6 +14,43 @@ introduced it.
 
 ---
 
+### 2026-12-18 — The version on main tracks main, not the last PyPI release
+
+**Decision.** `pyproject.toml` moved to 0.2.0 now that main carries the
+case-drawing API, instead of waiting for the release procedure to bump it.
+Unpublished numbers remain free to change; only a published number can never
+be reused.
+
+**Why.** One version number describing two different codes — PyPI 0.1.0
+without `on_case_open`, main with it — is the confusion the number exists to
+prevent.
+
+**Consequence.** The release walkthrough's bump step becomes verify-and-tag;
+its hardcoded 0.1.0 literals (wheel name, tag) are rewritten at the next
+release. `uv.lock` is refreshed in the same commit as any bump, since CI
+syncs with `--locked`.
+
+### 2026-12-18 — The example notebooks move into this repo
+
+**Decision.** The marimo notebooks and their helpers (`case_explorer.py`,
+`case_timeline.py`) moved from the separate interox-notebook-sepsis repo into
+`examples/` here, as examples rather than a downstream project. The helpers
+stay outside the package (2026-08-12 stands); their extra dependencies live in
+a uv `examples` group, installed by default so `code-check.sh` and CI keep
+linting and typechecking them.
+
+**Why.** Fewer repos to keep in sync, and the notebooks now run against the
+checkout they ship with, so a widget change and its notebook usage move
+together. The case-drawing feature showed the cost of the split: the notebooks
+were edited against its branch while `main` still lacked the `on_case_open`
+API they called.
+
+**Consequence.** The 2026-10-16 consequence that the notebooks "live in
+separate notebook repos that depend on interox from PyPI" is superseded for
+these examples. Event logs are still not redistributed (`examples/logs/*.xes`
+is gitignored); `examples/README.md` says where to get them. The notebooks
+keep their relative `logs/<file>.xes` paths and are run from `examples/`.
+
 ### 2026-11-16 — A widget hands out cases one id at a time, drawn in Python
 
 **Decision.** The status widget, the ruleset tables and the rule builder can

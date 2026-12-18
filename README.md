@@ -44,8 +44,10 @@ marimo, Jupyter, VS Code. The API reference is generated from the docstrings:
 uv run pdoc interox
 ```
 
-A complete walkthrough on a public event log lives in
-[interox-notebook-sepsis](https://github.com/aaronkurz/interox-notebook-sepsis).
+Complete walkthroughs on public event logs live in [examples/](examples/) as
+marimo notebooks (sepsis cases, road traffic fines); `examples/README.md`
+explains how to run them against this checkout. The examples live only in the
+git repository — they are not included in the PyPI package.
 
 ## Requirements
 
@@ -59,8 +61,8 @@ Python 3.13+ and pandas 3. Case-log enrichment comes from
 Everything Python goes through uv:
 
 ```bash
-uv sync                # creates .venv with interox (editable) + the dev group
-./code-check.sh        # pylint + mypy + pytest
+uv sync                # creates .venv with interox (editable) + the dev and examples groups
+./code-check.sh        # pylint + mypy + pytest (+ the example helpers)
 ```
 
 The widgets are React 18 + TypeScript in `js/`, bundled with esbuild into

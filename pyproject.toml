@@ -1,6 +1,6 @@
 [project]
 name = "interox"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interactive, rule-based outcome explanation for process-mining case logs, as notebook widgets"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -38,6 +38,19 @@ dev = [
     "pandas-stubs>=3.0.0.260204",
     "pdoc>=16.0.0",
 ]
+# The marimo example notebooks in examples/ and their helpers. pandas and
+# eclear come in as interox dependencies; the notebooks import them directly.
+examples = [
+    "marimo>=0.23.16",
+    "pm4py>=2.7.22.2,<2.8",
+    "rustxes>=0.2.11,<0.3",
+    "plotly>=6.7.0,<7",
+]
+
+[tool.uv]
+# Installed by default so code-check.sh and CI lint and typecheck the
+# example helpers without extra flags.
+default-groups = ["dev", "examples"]
 
 [build-system]
 requires = ["hatchling"]
